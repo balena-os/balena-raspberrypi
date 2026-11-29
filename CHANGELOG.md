@@ -1,6 +1,11 @@
 Change log
 -----------
 
+# v9.1.2+rev5
+## (2026-11-29)
+
+* Attach the secure-boot-lock release asset from the device repo [Kyle Harding]
+
 # v9.1.2+rev4
 ## (2026-11-28)
 

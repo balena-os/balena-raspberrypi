@@ -1,4 +1,24 @@
 - commits:
+    - subject: Attach the secure-boot-lock release asset from the device repo
+      hash: d9583309c83daa55871bf040c7f571bef72d02c2
+      body: |
+        meta-balena is dropping rpi-eeprom/secure-boot-lock/ from the base
+        hostapp asset list, so list it in the device overlay. Only the secure
+        boot build deploys it. The plain cm4-ioboard build matches nothing.
+
+        Needs balena-yocto-scripts v1.44.0, which appends overlay asset lists
+        to the base list instead of merging them by index.
+      footer:
+        Changelog-entry: Attach the secure-boot-lock release asset from the device repo
+        changelog-entry: Attach the secure-boot-lock release asset from the device repo
+        Signed-off-by: Kyle Harding <kyle@balena.io>
+        signed-off-by: Kyle Harding <kyle@balena.io>
+      author: Kyle Harding
+      nested: []
+  version: 9.1.2+rev5
+  title: ""
+  date: 2026-11-29T11:17:49.014Z
+- commits:
     - subject: Update contracts to d3c1db43a35fd33802623d0f30acfb2f0bf095e2
       hash: 5be82e9ae845c11f1f5353068378381a7ddaf5a3
       body: Update contracts
