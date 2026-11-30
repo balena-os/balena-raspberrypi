@@ -1,4 +1,31 @@
 - commits:
+    - subject: Update balena-yocto-scripts to d747b3b055f7db08aca18af0ad0eed9a3443e9f8
+      hash: 288d91846e800d0283837987b882af2515e1d79d
+      body: Update balena-yocto-scripts
+      footer:
+        Changelog-entry: Update balena-yocto-scripts to d747b3b055f7db08aca18af0ad0eed9a3443e9f8
+        changelog-entry: Update balena-yocto-scripts to d747b3b055f7db08aca18af0ad0eed9a3443e9f8
+      author: balena-renovate[bot]
+      nested:
+        - commits:
+            - subject: Change CLI channel to os-profiles-with-runtimes
+              hash: 85596207aca5072bc955d6a6b914c4fc02526847
+              body: >
+                This branch contains support for both profiles and custom
+                container runtimes via the CLI, which are needed to deploy OS
+                Blocks.
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: Kyle Harding
+              nested: []
+          version: balena-yocto-scripts-1.44.5
+          title: ""
+          date: 2026-11-27T17:43:30.263Z
+  version: 9.1.2+rev6
+  title: ""
+  date: 2026-11-30T09:14:38.403Z
+- commits:
     - subject: Attach the secure-boot-lock release asset from the device repo
       hash: d9583309c83daa55871bf040c7f571bef72d02c2
       body: |
