@@ -16,12 +16,12 @@ SRC_URI += " \
     file://default-config.txt \
 "
 
-SRCREV = "5fa9a43d66c0004d55f7c2c7bd8bdd48c2efc020"
-PV = "20260121+git${SRCPV}"
+SRCREV = "e198faea460fc72f5ef215b777abd4ff8bd83310"
+PV = "20261117+git${SRCPV}"
 
 # We use the latest stable version
 # which is available in "stable"
-LATEST_STABLE_PIEEPROM_FW:raspberrypi4-64 = "2026-01-09"
+LATEST_STABLE_PIEEPROM_FW:raspberrypi4-64 = "2026-11-17"
 VL805_FW_REV = "000138c0"
 FIRMWARE:raspberrypi4-64 = "firmware-2711"
 TGT_EEPROM_BIN = "pieeprom.upd"
