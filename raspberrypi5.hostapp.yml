@@ -17,7 +17,20 @@ services:
     x-build:
       recipe: balena-ebpf-extension
       assets:
-        - "images/__MACHINE__/kernel-extension/kernel_modules_headers.tar.gz"
+        - "images/__MACHINE__/kernel-extension-ebpf/kernel_modules_headers.tar.gz"
+
+  rt:
+    image: __BUILD_OUTPUT__
+    network_mode: none
+    runtime: extension
+    labels:
+      io.balena.image.class: 'overlay'
+    profiles:
+      - rt
+    x-build:
+      recipe: balena-rt-extension
+      assets:
+        - "images/__MACHINE__/kernel-extension-rt/kernel_modules_headers.tar.gz"
 
   tracing:
     image: __BUILD_OUTPUT__
