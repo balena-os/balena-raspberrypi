@@ -5,6 +5,8 @@ require recipes-kernel/linux/linux-raspberrypi-extension.inc
 # directly.
 require linux-raspberrypi-balena_6.12.inc
 
+KERNEL_EXTENSION_NAME = "ebpf"
+
 inherit kernel-ebpf
 
 # Raspberry Pi in-tree defconfigs pin CONFIG_LSM, so the BPF LSM cannot attach
