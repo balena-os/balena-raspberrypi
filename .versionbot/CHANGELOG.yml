@@ -1,4 +1,29 @@
 - commits:
+    - subject: change kunbus linux URI to gitlab
+      hash: ac42f1cd38f4c2659941b150801ee1bd4be89d6a
+      body: |
+        Kubus linux moved from github to gitlab and it made the build hang
+      footer:
+        Changelog-entry: change kunbus linux URI to gitlab
+        changelog-entry: change kunbus linux URI to gitlab
+        Signed-off-by: Yann CARDAILLAC <yann.cardaillac@balena.io>
+        signed-off-by: Yann CARDAILLAC <yann.cardaillac@balena.io>
+      author: Yann CARDAILLAC
+      nested: []
+    - subject: bump rpi-eeprom to latest 2026 11 17
+      hash: 143d36f96cd4b623ce0241abae4cfca96e4f52b1
+      body: ""
+      footer:
+        Changelog-entry: bump rpi-eeprom to latest 2026 11 17
+        changelog-entry: bump rpi-eeprom to latest 2026 11 17
+        Signed-off-by: Yann CARDAILLAC <yann.cardaillac@balena.io>
+        signed-off-by: Yann CARDAILLAC <yann.cardaillac@balena.io>
+      author: Yann CARDAILLAC
+      nested: []
+  version: 9.1.2+rev7
+  title: ""
+  date: 2026-12-07T10:46:33.973Z
+- commits:
     - subject: Update balena-yocto-scripts to d747b3b055f7db08aca18af0ad0eed9a3443e9f8
       hash: 288d91846e800d0283837987b882af2515e1d79d
       body: Update balena-yocto-scripts

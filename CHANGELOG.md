@@ -1,6 +1,12 @@
 Change log
 -----------
 
+# v9.1.2+rev7
+## (2026-12-07)
+
+* change kunbus linux URI to gitlab [Yann CARDAILLAC]
+* bump rpi-eeprom to latest 2026 11 17 [Yann CARDAILLAC]
+
 # v9.1.2+rev6
 ## (2026-11-30)
 
