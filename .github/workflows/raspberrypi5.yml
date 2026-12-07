@@ -64,12 +64,19 @@ on:
 # worker_type defaults to testbot
 # worker_fleets defaults to balena/testbot-rig,balena/testbot-rig-partners,balena/testbot-rig-x86,balena/testbot-rig-partners-x86
 env:
+  # The cloud suite pins a supervisor with helios; the OS ships none.
   test_matrix: >
     {
       "test_suite": ["os","cloud","hup"],
       "environment": ["balena-cloud.com"],
       "runs_on": [["ubuntu-latest"]],
-      "worker_type": ["testbot"]
+      "worker_type": ["testbot"],
+      "include": [
+        {
+          "test_suite": "cloud",
+          "supervisor_release_id": 4552519
+        }
+      ]
     }
 
 permissions:
@@ -95,7 +102,7 @@ jobs:
 
   yocto:
     name: Yocto
-    uses: balena-os/balena-yocto-scripts/.github/workflows/yocto-build-deploy.yml@d747b3b055f7db08aca18af0ad0eed9a3443e9f8
+    uses: balena-os/balena-yocto-scripts/.github/workflows/yocto-build-deploy.yml@d2c3841afae3760cd9545af38a4f6fa7b00a93c4
     needs: get_inputs
     # Prevent duplicate workflow executions for pull_request (PR) and pull_request_target (PRT) events.
     # Both PR and PRT will be triggered for the same pull request, whether it is internal or from a fork.
