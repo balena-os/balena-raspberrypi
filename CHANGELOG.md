@@ -1,6 +1,11 @@
 Change log
 -----------
 
+# v9.3.3+rev1
+## (2026-12-10)
+
+* workflows: enable workflow call trigger [Ryan Cooke]
+
 # v9.3.3
 ## (2026-12-07)
 

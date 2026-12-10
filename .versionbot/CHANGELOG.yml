@@ -1,4 +1,18 @@
 - commits:
+    - subject: "workflows: enable workflow call trigger"
+      hash: ba9d5ac1d1bb806269207fe5512e6245059f4b24
+      body: ""
+      footer:
+        Changelog-entry: "workflows: enable workflow call trigger"
+        changelog-entry: "workflows: enable workflow call trigger"
+        Signed-off-by: Ryan Cooke
+        signed-off-by: Ryan Cooke
+      author: Ryan Cooke
+      nested: []
+  version: 9.3.3+rev1
+  title: ""
+  date: 2026-12-10T12:45:32.025Z
+- commits:
     - subject: Update layers/meta-balena to 01c6d915780f5c0ced447a3b24ded5a60a436329
       hash: 2e67d5dce2b2f943cb1ba21c2bd23fce4b1640cc
       body: Update layers/meta-balena
