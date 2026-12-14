@@ -2,7 +2,15 @@
 
 set -e
 
+# shellcheck disable=SC1091
 . /usr/libexec/os-helpers-logging
+# shellcheck disable=SC1091
+[ -f "/usr/libexec/os-helpers-sb" ] && . /usr/libexec/os-helpers-sb
+
+if type is_secured >/dev/null 2>&1 && is_secured; then
+	info "Secured device: EEPROM is updated only via SELF_UPDATE, skipping flashrom"
+	exit 0
+fi
 
 if ! /usr/libexec/pieeprom-flashrom.sh; then
 	error "Failed to update SPI EEPROM"
