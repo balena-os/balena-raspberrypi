@@ -1,6 +1,11 @@
 Change log
 -----------
 
+# v9.3.3+rev2
+## (2026-12-15)
+
+* bump rpi-bootfiles [Yann CARDAILLAC]
+
 # v9.3.3+rev1
 ## (2026-12-10)
 

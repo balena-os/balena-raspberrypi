@@ -1,4 +1,18 @@
 - commits:
+    - subject: bump rpi-bootfiles
+      hash: bff9a845be481b2998158c2a3a2eb668450699c9
+      body: ""
+      footer:
+        Changelog-entry: bump rpi-bootfiles
+        changelog-entry: bump rpi-bootfiles
+        Signed-off-by: Yann CARDAILLAC <yann.cardaillac@balena.io>
+        signed-off-by: Yann CARDAILLAC <yann.cardaillac@balena.io>
+      author: Yann CARDAILLAC
+      nested: []
+  version: 9.3.3+rev2
+  title: ""
+  date: 2026-12-15T12:07:35.025Z
+- commits:
     - subject: "workflows: enable workflow call trigger"
       hash: ba9d5ac1d1bb806269207fe5512e6245059f4b24
       body: ""
