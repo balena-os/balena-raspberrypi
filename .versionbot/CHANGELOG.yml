@@ -1,4 +1,252 @@
 - commits:
+    - subject: Update layers/meta-balena to d095ac89ea1800578f2ec10443c4d027d532f425
+      hash: d83eef11627f8685f89a0f2a0144c5f67ff74cfe
+      body: Update layers/meta-balena
+      footer:
+        Changelog-entry: Update layers/meta-balena to d095ac89ea1800578f2ec10443c4d027d532f425
+        changelog-entry: Update layers/meta-balena to d095ac89ea1800578f2ec10443c4d027d532f425
+      author: balena-renovate[bot]
+      nested:
+        - commits:
+            - subject: Update balena-engine to mlkem768 version
+              hash: 0c6d3cbf4706fa7e4d7286d645175d9ba88bd646
+              body: ""
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Harald Fischer <harald@balena.io>
+                signed-off-by: Harald Fischer <harald@balena.io>
+              author: Harald Fischer
+              nested: []
+          version: meta-balena-9.4.3
+          title: ""
+          date: 2026-12-16T20:04:01.504Z
+        - commits:
+            - subject: "test/os: Adapt Beaglebone overlay test to new way of loading dtb
+                overlays"
+              hash: 9404505c72f5f9ff9c0023fd24f2180fd93b4813
+              body: >
+                Moving to Yocto Wrynose we update u-boot to version 2025 and by
+                doing so we drop
+
+                the u-boot cape manager patches which are unmaintained and
+                instead we rely on using
+
+                "fdt apply" over space separated dtbo entries added to an
+                "overlay_files" variable
+
+                declared in the /mnt/boot/extra_uEnv.txt file.
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Florin Sarbu <florin@balena.io>
+                signed-off-by: Florin Sarbu <florin@balena.io>
+              author: Florin Sarbu
+              nested: []
+          version: meta-balena-9.4.2
+          title: ""
+          date: 2026-12-16T07:18:47.908Z
+        - commits:
+            - subject: "os-helpers-fs: Fix typo in luks_parts_postmount_assert"
+              hash: d58c4fffc6423873b3c01a0f196274715467381b
+              body: >
+                Right now the function defines _luks_part but later uses
+                _luks_parts.
+
+
+                This patch fixes the typo.
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Michal Toman <michalt@balena.io>
+                signed-off-by: Michal Toman <michalt@balena.io>
+              author: Michal Toman
+              nested: []
+          version: meta-balena-9.4.1
+          title: ""
+          date: 2026-12-15T18:00:03.840Z
+        - commits:
+            - subject: "balena-audit-extension: add audit OS block"
+              hash: b66ce97f2d90fabeecd46c1322720e878cdbd34a
+              body: >
+                Add an extend-only OS block that runs the Linux audit daemon and
+                sends
+
+                audit records to the host journal through the audisp-syslog
+                plugin. No
+
+                audit log is written to disk.
+
+
+                A new balena-audit package ships the auditd configuration, the
+                plugin
+
+                configuration, the ruleset and two systemd units under /usr, and
+                auditd
+
+                is started with `-c` pointing there. Nothing depends on the /etc
+
+                configuration or units of the audit recipe, which differ between
+                audit
+
+                3.x (kirkstone) and 4.x (scarthgap onwards), so the default etc,
+                run and
+
+                var strip of balena-hostapp-extension is kept.
+
+
+                The ruleset ends with `-e 2`: once loaded, rules cannot be
+                added,
+
+                removed or flushed, and audit cannot be disabled, until the next
+                reboot.
+              footer:
+                Change-type: minor
+                change-type: minor
+                Co-authored-by: Yann CARDAILLAC <yann.cardaillac@balena.io>
+                co-authored-by: Yann CARDAILLAC <yann.cardaillac@balena.io>
+                Signed-off-by: rahul-thakoor <13220877+rahul-thakoor@users.noreply.github.com>
+                signed-off-by: rahul-thakoor <13220877+rahul-thakoor@users.noreply.github.com>
+              author: rahul-thakoor
+              nested: []
+          version: meta-balena-9.4.0
+          title: ""
+          date: 2026-12-14T11:58:14.942Z
+        - commits:
+            - subject: Update balena-supervisor to v20.1.2
+              hash: 88a6533765f4faa389a23738fbec36921dbb1beb
+              body: |
+                Update balena-supervisor from 20.0.14 to 20.1.2
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: balena-renovate[bot]
+              nested:
+                - commits:
+                    - subject: Apply request scope to volumes removed by cleanup-volumes
+                      hash: 580ce324ec98a275df5ac39bec783c3e46367c90
+                      body: >
+                        Protect all target state volumes regardless of the
+                        request scope and
+
+                        only remove volumes that belong to apps in scope of the
+                        request.
+                      footer:
+                        See: https://claude.ai/security/findings/find_01GZvqBm1Zfg3cKvRAeXgvW5
+                        see: https://claude.ai/security/findings/find_01GZvqBm1Zfg3cKvRAeXgvW5
+                        Change-type: patch
+                        change-type: patch
+                      author: Felipe Lalanne
+                      nested: []
+                  version: balena-supervisor-20.1.2
+                  title: ""
+                  date: 2026-12-10T17:50:32.170Z
+                - commits:
+                    - subject: Remove rslave propagation from ca-certificates feature mounts
+                      hash: ce81ccef7408ef0c040412904006a86f31e59093
+                      body: >
+                        rslave propagation is too broad and unnecessary, since
+                        changes to the
+
+                        host certificates require a container restart anyway.
+                        Leave propagation
+
+                        private and mount /usr/share/ca-certificates/balena
+                        read-only
+
+                        explicitly so the writable submount is not exposed.
+                      footer:
+                        Change-type: patch
+                        change-type: patch
+                      author: Felipe Lalanne
+                      nested: []
+                  version: balena-supervisor-20.1.1
+                  title: ""
+                  date: 2026-12-09T21:24:36.666Z
+                - commits:
+                    - subject: Add io.balena.features.ca-certificates feature label
+                      hash: 06ab038888d3781024d30ee67848295f5763ed22
+                      body: >
+                        Services with the label get the host CA store
+                        bind-mounted read-only:
+
+                        /etc/ssl/certs at /host/ssl/certs and
+                        /usr/share/ca-certificates at the
+
+                        same path (both with rslave propagation), and
+                        /etc/ca-certificates.conf
+
+                        at /host/ca-certificates.conf. SSL_CERT_FILE and
+                        SSL_CERT_DIR are set to
+
+                        the mounted bundle, overriding any service values, so
+                        the container
+
+                        trusts the host CAs, including a custom balenaRootCA.
+
+
+                        The binds use the long syntax, so the engine fails
+                        instead of creating
+
+                        a missing source path.
+
+
+                        The label is also enabled for the core-next service.
+                      footer:
+                        Change-type: minor
+                        change-type: minor
+                      author: Felipe Lalanne
+                      nested: []
+                  version: balena-supervisor-20.1.0
+                  title: ""
+                  date: 2026-12-04T22:14:22.599Z
+          version: meta-balena-9.3.5
+          title: ""
+          date: 2026-12-10T20:21:32.770Z
+        - commits:
+            - subject: "os-helpers: safe-reboot: read every override lock form"
+              hash: 37622d72351b183f271a6d92e95cafca6ba90139
+              body: >
+                safe_reboot reads the raw cloud config from the supervisor dump.
+
+
+                It arrives in several forms:
+
+
+                * As RESIN_OVERRIDE_LOCK "1" from the dashbaord, which failed
+                the
+
+                check for "true".
+
+                * As BALENA_SUPERVISOR_OVERRIDE_LOCK from CLI and API, never
+                read.
+
+
+                In both cases a HUP waited on a held update lock while the
+                supervisor overrode
+
+                it for application updates.
+
+
+                This commit reads the prefixed names and accept the values the
+                supervisor
+
+                treats as true. The safe-reboot test used "true", which hid the
+                failure.
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Alex Gonzalez <alexg@balena.io>
+                signed-off-by: Alex Gonzalez <alexg@balena.io>
+              author: Alex Gonzalez
+              nested: []
+          version: meta-balena-9.3.4
+          title: ""
+          date: 2026-12-08T17:18:19.589Z
+  version: 9.4.3
+  title: ""
+  date: 2026-12-17T12:37:05.080Z
+- commits:
     - subject: bump rpi-bootfiles
       hash: bff9a845be481b2998158c2a3a2eb668450699c9
       body: ""
