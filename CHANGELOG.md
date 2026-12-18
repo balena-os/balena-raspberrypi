@@ -1,6 +1,163 @@
 Change log
 -----------
 
+# v2026.7.3
+## (2026-12-18)
+
+
+<details>
+<summary> Update contracts to fc5b257e32438f1aedc48cdbacff89e97896a1af [Kyle Harding] </summary>
+
+> ## contracts-2.0.143
+> ### (2026-04-22)
+> 
+> * hw.device-type: Add new device-type Compulab IOT-LINK Gateway [Florin Sarbu]
+> 
+> ## contracts-2.0.142
+> ### (2026-04-09)
+> 
+> * Update iot-gate-imx8plus-d1d8 to remove Wifi and BT [Alexandru Costache]
+> 
+> ## contracts-2.0.141
+> ### (2026-03-16)
+> 
+> * iot-gate-imx8plus: replace dram size range with explicit dram sizes [Alex Gonzalez]
+> 
+> ## contracts-2.0.140
+> ### (2026-03-11)
+> 
+> * iot-gate-imx8plus-d1d8: Enable bluetooth and wifi [Florin Sarbu]
+> 
+> ## contracts-2.0.139
+> ### (2026-03-11)
+> 
+> * ucm-imx93: Set wifi and bt to false [Florin Sarbu]
+> 
+> ## contracts-2.0.138
+> ### (2026-03-09)
+> 
+> * contracts/raspberrypi5: Update device name to mention CM5 support [Alexandru]
+> 
+
+</details>
+
+
+<details>
+<summary> Update balena-yocto-scripts to 1ddf6d9da221f865cbd5c06316c102dc12d9c562 [balena-renovate[bot]] </summary>
+
+> ## balena-yocto-scripts-1.45.1
+> ### (2026-12-18)
+> 
+> * yocto-build-deploy: Drop run scripts from build logs and check for the signing key [Kyle Harding]
+> 
+> ## balena-yocto-scripts-1.45.0
+> ### (2026-12-17)
+> 
+> * balena-api: use the v7 API translation everywhere [Alex Gonzalez]
+> * yocto-build-deploy: keep the draft hostapp behind the keep-draft label [Alex Gonzalez]
+> * yocto-build-deploy: update the ESR fleet tags only for final releases [Alex Gonzalez]
+> * yocto-build-deploy: fail the cloud suite without a hostapp release id [Alex Gonzalez]
+> * yocto-build-deploy: deploy a draft hostapp on pull requests [Alex Gonzalez]
+> * yocto-build-deploy: detect ESR from the repo.yml marker [Alex Gonzalez]
+> * yocto-build-deploy: encrypt the hostapp composition artifact [Alex Gonzalez]
+> 
+> ## balena-yocto-scripts-1.44.11
+> ### (2026-12-07)
+> 
+> * Update js-yaml to v5 [balena-renovate[bot]]
+> 
+> ## balena-yocto-scripts-1.44.10
+> ### (2026-12-03)
+> 
+> * Update @balena/contrato to ^0.18.5 [guille-vega]
+> 
+> ## balena-yocto-scripts-1.44.9
+> ### (2026-12-02)
+> 
+> * Update balena-io/balena-cli to v25.3.1 [balena-renovate[bot]]
+> 
+> ## balena-yocto-scripts-1.44.8
+> ### (2026-12-02)
+> 
+> * Update fs-extra to v11 [balena-renovate[bot]]
+> 
+> ## balena-yocto-scripts-1.44.7
+> ### (2026-12-02)
+> 
+> * Update balena-io/balena-cli to v25.2.46 [balena-renovate[bot]]
+> 
+> ## balena-yocto-scripts-1.44.6
+> ### (Invalid date)
+> 
+> * Update @balena/contrato to ^0.18.0 [balena-renovate[bot]]
+> 
+> ## balena-yocto-scripts-1.44.5
+> ### (2026-11-27)
+> 
+> * Change CLI channel to os-profiles-with-runtimes [Kyle Harding]
+> 
+> ## balena-yocto-scripts-1.44.4
+> ### (2026-11-27)
+> 
+> * Update ubuntu:22.04 Docker digest to b000e69 [balena-renovate[bot]]
+> 
+> ## balena-yocto-scripts-1.44.3
+> ### (2026-11-27)
+> 
+> * Update coffee-script to ~1.12.0 [balena-renovate[bot]]
+> 
+> ## balena-yocto-scripts-1.44.2
+> ### (2026-11-26)
+> 
+> * Update balena-io/balena-cli to v25.2.44 [balena-renovate[bot]]
+> 
+> ## balena-yocto-scripts-1.44.1
+> ### (2026-11-26)
+> 
+> * yocto-build-deploy: fail when the hostapp release lookup finds nothing [Alex Gonzalez]
+> * yocto-build-deploy: stage kernel headers in the extension suites [Alex Gonzalez]
+> * yocto-build-deploy: pass the hostapp release ids to the cloud suite [Alex Gonzalez]
+> * yocto-build-deploy: stage extension images for the hup suite [Alex Gonzalez]
+> 
+> ## balena-yocto-scripts-1.44.0
+> ### (2026-11-24)
+> 
+> * yocto-build-deploy: Attach all service assets under flat keys [Kyle Harding]
+> 
+> ## balena-yocto-scripts-1.43.2
+> ### (2026-11-20)
+> 
+> * Update aws/aws-cli to v2.41.2 [balena-renovate[bot]]
+> 
+> ## balena-yocto-scripts-1.43.1
+> ### (2026-11-20)
+> 
+> * Update ubuntu:22.04 Docker digest to f64b2ff [balena-renovate[bot]]
+> 
+> ## balena-yocto-scripts-1.43.0
+> ### (2026-11-19)
+> 
+> * yocto-build-deploy: Build hostapp and extensions in one bitbake invocation [Kyle Harding]
+> * yocto-build-deploy: Match built images to services by name [Kyle Harding]
+> 
+> ## balena-yocto-scripts-1.42.20
+> ### (2026-11-18)
+> 
+> * Update Lock file maintenance [balena-renovate[bot]]
+> 
+> ## balena-yocto-scripts-1.42.19
+> ### (2026-11-18)
+> 
+> * hostapp-deploy: Stop depending on s3-deploy [Kyle Harding]
+> 
+> ## balena-yocto-scripts-1.42.18
+> ### (2026-11-13)
+> 
+> * build/barys: Follow symlinks when looking for conf sample files [Florin Sarbu]
+> 
+
+</details>
+
 # v2026.7.2
 ## (2026-11-10)
 

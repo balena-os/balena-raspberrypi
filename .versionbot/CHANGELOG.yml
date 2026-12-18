@@ -1,4 +1,758 @@
 - commits:
+    - subject: Update contracts to fc5b257e32438f1aedc48cdbacff89e97896a1af
+      hash: d4ad22a4e6e5d1eff7a2f6576363d7d8adaf8956
+      body: >
+        Update contracts to fix the empty beaglebone-ai64 alias that contrato
+        0.18
+
+        rejects in the Build OS contract step.
+      footer:
+        Changelog-entry: Update contracts to fc5b257e32438f1aedc48cdbacff89e97896a1af
+        changelog-entry: Update contracts to fc5b257e32438f1aedc48cdbacff89e97896a1af
+        Change-type: patch
+        change-type: patch
+        Signed-off-by: Kyle Harding <kyle@balena.io>
+        signed-off-by: Kyle Harding <kyle@balena.io>
+      author: Kyle Harding
+      nested:
+        - commits:
+            - subject: "hw.device-type: Add new device-type Compulab IOT-LINK Gateway"
+              hash: 9f8168327bc4393d5fe00aca5cb263003d76de7b
+              body: ""
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Florin Sarbu <florin@balena.io>
+                signed-off-by: Florin Sarbu <florin@balena.io>
+              author: Florin Sarbu
+          version: contracts-2.0.143
+          title: ""
+          date: 2026-04-22T07:37:35.352Z
+        - commits:
+            - subject: Update iot-gate-imx8plus-d1d8 to remove Wifi and BT
+              hash: caa877e50405ec4dd3c399ae12753c4a4027f372
+              body: |
+                This board does not have a wireless module
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Alexandru Costache <alexandru@balena.io>
+                signed-off-by: Alexandru Costache <alexandru@balena.io>
+              author: Alexandru Costache
+          version: contracts-2.0.142
+          title: ""
+          date: 2026-04-09T12:32:15.819Z
+        - commits:
+            - subject: "iot-gate-imx8plus: replace dram size range with explicit dram sizes"
+              hash: 1863899288374bd7ff6b5d42f80480fff11635c9
+              body: >
+                The 1G-8G and 2G-4G slugs could be confused with ranges, so this
+                commit
+
+                replaces them with 1GB or 8GB and 2GB or 4GB.
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Alex Gonzalez <alexg@balena.io>
+                signed-off-by: Alex Gonzalez <alexg@balena.io>
+              author: Alex Gonzalez
+          version: contracts-2.0.141
+          title: ""
+          date: 2026-03-16T16:10:34.868Z
+        - commits:
+            - subject: "iot-gate-imx8plus-d1d8: Enable bluetooth and wifi"
+              hash: 51c4c60e2b39798d8155a5bb732d8b119c2b9bcd
+              body: >
+                We attached the official IFM-WB Bluetooth and WiFi module to the
+                DUT in autokit
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Florin Sarbu <florin@balena.io>
+                signed-off-by: Florin Sarbu <florin@balena.io>
+              author: Florin Sarbu
+          version: contracts-2.0.140
+          title: ""
+          date: 2026-03-11T07:59:21.304Z
+        - commits:
+            - subject: "ucm-imx93: Set wifi and bt to false"
+              hash: 56818a46726b814a475d60152dffaf56f701cdb8
+              body: >
+                The SoM we have is a Lite variant (which lacks bluetooth and
+                wifi) so we set
+
+                these to false until we get another SoM that has them.
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Florin Sarbu <florin@balena.io>
+                signed-off-by: Florin Sarbu <florin@balena.io>
+              author: Florin Sarbu
+          version: contracts-2.0.139
+          title: ""
+          date: 2026-03-11T07:23:06.723Z
+        - commits:
+            - subject: "contracts/raspberrypi5: Update device name to mention CM5 support"
+              hash: 5b3c3bb100da7a717be67e9acb168cc3d5721af3
+              body: ""
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Alexandru Costache <alexandru@balena.io>
+                signed-off-by: Alexandru Costache <alexandru@balena.io>
+              author: Alexandru
+          version: contracts-2.0.138
+          title: ""
+          date: 2026-03-09T10:27:43.239Z
+    - subject: Update balena-yocto-scripts to 1ddf6d9da221f865cbd5c06316c102dc12d9c562
+      hash: 34290393bff647b0d1b6d79555fcde391b44eba9
+      body: Update balena-yocto-scripts
+      footer:
+        Changelog-entry: Update balena-yocto-scripts to 1ddf6d9da221f865cbd5c06316c102dc12d9c562
+        changelog-entry: Update balena-yocto-scripts to 1ddf6d9da221f865cbd5c06316c102dc12d9c562
+      author: balena-renovate[bot]
+      nested:
+        - commits:
+            - subject: "yocto-build-deploy: Drop run scripts from build logs and check for the
+                signing key"
+              hash: 579b1e2f929ee37d595420ac33e14f17e607d9c2
+              body: >
+                Bitbake expands variables, including credentials, into the run.*
+                task
+
+                scripts. They are reproducible locally, so stop uploading them.
+
+
+                Check the remaining logs for SIGN_API_KEY before the upload. A
+                match
+
+                fails the step, lists only the file paths, and blocks the
+                upload.
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Kyle Harding <kyle@balena.io>
+                signed-off-by: Kyle Harding <kyle@balena.io>
+              author: Kyle Harding
+              nested: []
+          version: balena-yocto-scripts-1.45.1
+          title: ""
+          date: 2026-12-18T10:01:54.773Z
+        - commits:
+            - subject: "balena-api: use the v7 API translation everywhere"
+              hash: c91bc08549c6af40334fb5c1d05beb887731b169
+              body: ""
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Alex Gonzalez <alexg@balena.io>
+                signed-off-by: Alex Gonzalez <alexg@balena.io>
+              author: Alex Gonzalez
+              nested: []
+            - subject: "yocto-build-deploy: keep the draft hostapp behind the keep-draft
+                label"
+              hash: a6eccbaaca9c5fe825c5e39c1b82afdf386bb6c0
+              body: >
+                The cloud suite pins the device to the draft, so helios pulls
+                the hostapp
+
+                and the extension images from the registry. The cleanup job
+                deleted the
+
+                release right after the tests, which removed the only copy that
+                can
+
+                reproduce a failure.
+
+
+                Keep the draft when a suite fails and the pull request carries
+                the
+
+                keep-draft label, and report the kept release id. Every other
+                run deletes
+
+                the draft as before. The label must be set before the run that
+                fails,
+
+                because a re-run reuses the original event payload.
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Alex Gonzalez <alexg@balena.io>
+                signed-off-by: Alex Gonzalez <alexg@balena.io>
+              author: Alex Gonzalez
+              nested: []
+            - subject: "yocto-build-deploy: update the ESR fleet tags only for final releases"
+              hash: 80dc8dcc7b9d0f9454b57406615ac70f73aa90e8
+              body: >
+                GitHub evaluates the string 'false' as true, so drafts from ESR
+                version
+
+                tags updated the fleet ESR tags. This update also occurred
+                before the
+
+                asset upload and the finalize step, which can fail.
+
+
+                Split the step and update the fleet tags last. Drafts keep their
+                release
+
+                tags, because users can finalize them later.
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Alex Gonzalez <alexg@balena.io>
+                signed-off-by: Alex Gonzalez <alexg@balena.io>
+              author: Alex Gonzalez
+              nested: []
+            - subject: "yocto-build-deploy: fail the cloud suite without a hostapp release id"
+              hash: f627c98e48c855ac7201188540e6378f74d98067
+              body: >
+                The guard found only failed hostapp-deploy jobs. When the job
+                did not
+
+                run, the cloud suite skipped its extension cases and passed.
+                Check the
+
+                release id instead, because it is missing in both conditions.
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Alex Gonzalez <alexg@balena.io>
+                signed-off-by: Alex Gonzalez <alexg@balena.io>
+              author: Alex Gonzalez
+              nested: []
+            - subject: "yocto-build-deploy: deploy a draft hostapp on pull requests"
+              hash: 781d4d6d9cc0685a68ac0ab88fddb49081e07ecd
+              body: >
+                The cloud suite needs a hostapp release for its extension cases.
+                No job
+
+                deployed one on a pull request, so the suite skipped these cases
+                and
+
+                passed. The tests do not use release assets, so omit them from
+                these
+
+                drafts. Deploy a draft only when the cloud suite runs, because
+                no other
+
+                job uses it.
+
+
+                Approved fork PRs run as pull_request_target and deploy a draft
+                too.
+
+                A fleet user can finalize a draft by hand, so delete each pull
+
+                request draft after the tests, unless the run finalizes it.
+              footer:
+                Change-type: minor
+                change-type: minor
+                Signed-off-by: Alex Gonzalez <alexg@balena.io>
+                signed-off-by: Alex Gonzalez <alexg@balena.io>
+              author: Alex Gonzalez
+              nested: []
+            - subject: "yocto-build-deploy: detect ESR from the repo.yml marker"
+              hash: cb3f31e11b2be82d766d82d700e438ea3e95082e
+              body: >
+                Only a version tag identified an ESR build. Without that tag, a
+                deploy
+
+                from an ESR branch used the regular fleet. Use the esr.version
+                marker
+
+                that the ESR workflow writes to repo.yml. Keep the version tag
+                check
+
+                for the fleet ESR tags, so that other runs cannot change them.
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Alex Gonzalez <alexg@balena.io>
+                signed-off-by: Alex Gonzalez <alexg@balena.io>
+              author: Alex Gonzalez
+              nested: []
+            - subject: "yocto-build-deploy: encrypt the hostapp composition artifact"
+              hash: 2ad45ae8c851e953293b03fef3c60a8d4c755f3b
+              body: >
+                For private device types the workflow encrypted every artifact
+                except
+
+                the composition and the OS contract. Use the action and
+                encryption rule
+
+                of the build job for both.
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Alex Gonzalez <alexg@balena.io>
+                signed-off-by: Alex Gonzalez <alexg@balena.io>
+              author: Alex Gonzalez
+              nested: []
+          version: balena-yocto-scripts-1.45.0
+          title: ""
+          date: 2026-12-17T17:29:46.469Z
+        - commits:
+            - subject: Update js-yaml to v5
+              hash: fd2d110ec81fefa5c2f1dbe1bdaacd68c2bd4f8b
+              body: |
+                Update js-yaml from 3.15.2 to 5.5.0
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: balena-renovate[bot]
+              nested: []
+          version: balena-yocto-scripts-1.44.11
+          title: ""
+          date: 2026-12-07T21:05:33.696Z
+        - commits:
+            - subject: Update @balena/contrato to ^0.18.5
+              hash: 7f4b8075e9b57b7228d4b4eaafc8c33371550c9e
+              body: |
+                Includes the 0.18.4 fix allowing slugs to start with a digit.
+
+                This fixes the Build OS Contract step.
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: guille-vega <guillermo.vega@balena.io>
+                signed-off-by: guille-vega <guillermo.vega@balena.io>
+              author: guille-vega
+              nested: []
+          version: balena-yocto-scripts-1.44.10
+          title: ""
+          date: 2026-12-03T08:07:20.276Z
+        - commits:
+            - subject: Update balena-io/balena-cli to v25.3.1
+              hash: 45403713036bf79b39268a32447977be85058131
+              body: |
+                Update balena-io/balena-cli from 25.2.46 to 25.3.1
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: balena-renovate[bot]
+              nested: []
+          version: balena-yocto-scripts-1.44.9
+          title: ""
+          date: 2026-12-02T09:31:41.886Z
+        - commits:
+            - subject: Update fs-extra to v11
+              hash: 2bc67b490800f820bf296ad4e9dda314b325e569
+              body: |
+                Update fs-extra from 10.1.0 to 11.4.1
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: balena-renovate[bot]
+              nested: []
+          version: balena-yocto-scripts-1.44.8
+          title: ""
+          date: 2026-12-02T05:40:02.756Z
+        - commits:
+            - subject: Update balena-io/balena-cli to v25.2.46
+              hash: ad359d73e600869ee83a97308b7f4abd3b2ae829
+              body: |
+                Update balena-io/balena-cli from 25.2.44 to 25.2.46
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: balena-renovate[bot]
+              nested: []
+          version: balena-yocto-scripts-1.44.7
+          title: ""
+          date: 2026-12-02T01:49:50.107Z
+        - commits:
+            - subject: Update @balena/contrato to ^0.18.0
+              hash: 5910876d512b9ac22f62424b8142a98288e46e4e
+              body: |
+                Update @balena/contrato from 0.6.5 to 0.18.3
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: balena-renovate[bot]
+              nested: []
+          version: balena-yocto-scripts-1.44.6
+          title: ""
+          date: 2026-11-30T15:06:10.461Z
+        - commits:
+            - subject: Change CLI channel to os-profiles-with-runtimes
+              hash: 85596207aca5072bc955d6a6b914c4fc02526847
+              body: >
+                This branch contains support for both profiles and custom
+                container runtimes via the CLI, which are needed to deploy OS
+                Blocks.
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: Kyle Harding
+              nested: []
+          version: balena-yocto-scripts-1.44.5
+          title: ""
+          date: 2026-11-27T17:43:30.263Z
+        - commits:
+            - subject: Update ubuntu:22.04 Docker digest to b000e69
+              hash: c14fb3244cd21272fd6b8f705e3f5a97a2b50f08
+              body: |
+                Update ubuntu
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: balena-renovate[bot]
+              nested: []
+          version: balena-yocto-scripts-1.44.4
+          title: ""
+          date: 2026-11-27T07:27:22.474Z
+        - commits:
+            - subject: Update coffee-script to ~1.12.0
+              hash: 166f23a8d206a84a499be7b93be89465d00a4c7f
+              body: |
+                Update coffee-script from 1.10.0 to 1.12.7
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: balena-renovate[bot]
+              nested: []
+          version: balena-yocto-scripts-1.44.3
+          title: ""
+          date: 2026-11-27T03:11:43.064Z
+        - commits:
+            - subject: Update balena-io/balena-cli to v25.2.44
+              hash: e0c6060164f90b188d5f0e890a508ac1fe6e1e05
+              body: |
+                Update balena-io/balena-cli from 25.1.10 to 25.2.44
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: balena-renovate[bot]
+              nested: []
+          version: balena-yocto-scripts-1.44.2
+          title: ""
+          date: 2026-11-26T22:49:09.825Z
+        - commits:
+            - subject: "yocto-build-deploy: fail when the hostapp release lookup finds
+                nothing"
+              hash: 14d8f6a7fe9368de35441bd47df69303e2736067
+              body: >
+                jq prints "null" and exits 0 for an empty result set and for an
+                error
+
+                body, so a failed lookup exported release_id=null. The ESR tag
+                step and
+
+                the cloud suite both consume that id.
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Alex Gonzalez <alexg@balena.io>
+                signed-off-by: Alex Gonzalez <alexg@balena.io>
+              author: Alex Gonzalez
+              nested: []
+            - subject: "yocto-build-deploy: stage kernel headers in the extension suites"
+              hash: 8dd0418cb39e9a82abae1b9d67fa4102cad4792a
+              body: >
+                The hup and cloud module probes build test modules against the
+                base and
+
+                the extension kernels, but only the os suite received headers.
+                The cloud
+
+                suite needs no images, because helios pulls them from the
+                release.
+
+
+                Release asset keys drop the service name, so the build job maps
+                each
+
+                extension to its headers. Until extensions publish headers, it
+                logs a
+
+                skip. The hostapp headers are base.tar.gz, so an extension named
+                base
+
+                fails the step.
+
+
+                Checkout does not clean the meta-balena submodule, so each leg
+                removes
+
+                the inputs that an earlier run staged before it stages its own.
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Alex Gonzalez <alexg@balena.io>
+                signed-off-by: Alex Gonzalez <alexg@balena.io>
+              author: Alex Gonzalez
+              nested: []
+            - subject: "yocto-build-deploy: pass the hostapp release ids to the cloud suite"
+              hash: 33423c72d3920127e73bf2cafd9d704362bfad37
+              body: >
+                The cloud extension tests need the hostapp release that this run
+
+                deployed and a supervisor release that carries helios. Leviathan
+                passes
+
+                no workflow values to a suite, so the test job stages both ids
+                in it.
+
+
+                A release id is only valid on the cloud that deployed it. A leg
+                that
+
+                tests on another cloud skips the ids and logs a warning.
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Alex Gonzalez <alexg@balena.io>
+                signed-off-by: Alex Gonzalez <alexg@balena.io>
+              author: Alex Gonzalez
+              nested: []
+            - subject: "yocto-build-deploy: stage extension images for the hup suite"
+              hash: a1f26fbee9792495e5464baaf5f20ca250d39012
+              body: >
+                The hup extension tests install the extensions that this run
+                built, but
+
+                the suite had no way to receive their images.
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Alex Gonzalez <alexg@balena.io>
+                signed-off-by: Alex Gonzalez <alexg@balena.io>
+              author: Alex Gonzalez
+              nested: []
+          version: balena-yocto-scripts-1.44.1
+          title: ""
+          date: 2026-11-26T18:09:23.594Z
+        - commits:
+            - subject: "yocto-build-deploy: Attach all service assets under flat keys"
+              hash: 2c9ac676f3f869de9df462dec3f877d181fe3175
+              body: >
+                The build job collects every service's assets into one
+                release-assets
+
+                artifact and applies the flat key transform there. Extension
+                assets get
+
+                the same keys as hostapp assets, and a PR build fails on a key
+                conflict
+
+                instead of the deploy overwriting or 409ing. Overlay asset lists
+                append
+
+                to the meta-balena base list instead of merging by index.
+              footer:
+                Change-type: minor
+                change-type: minor
+                Signed-off-by: Kyle Harding <kyle@balena.io>
+                signed-off-by: Kyle Harding <kyle@balena.io>
+              author: Kyle Harding
+              nested: []
+          version: balena-yocto-scripts-1.44.0
+          title: ""
+          date: 2026-11-24T13:40:10.507Z
+        - commits:
+            - subject: Update aws/aws-cli to v2.41.2
+              hash: b31c51d62cfa91c1337dcc27957dcc8b4126e04e
+              body: |
+                Update aws/aws-cli from 2.36.33 to 2.41.2
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: balena-renovate[bot]
+              nested: []
+          version: balena-yocto-scripts-1.43.2
+          title: ""
+          date: 2026-11-20T19:28:27.130Z
+        - commits:
+            - subject: Update ubuntu:22.04 Docker digest to f64b2ff
+              hash: 8b8e3f01f2b96b189cd55d83b0e90e9606f05cd2
+              body: |
+                Update ubuntu
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: balena-renovate[bot]
+              nested: []
+          version: balena-yocto-scripts-1.43.1
+          title: ""
+          date: 2026-11-20T15:58:37.452Z
+        - commits:
+            - subject: "yocto-build-deploy: Build hostapp and extensions in one bitbake
+                invocation"
+              hash: 8438f5f50e199a99208525b2c49c15a538e5bbb2
+              body: >
+                The build matrix ran one job per x-build service. Each job took
+                its own
+
+                runner, parsed every layer, and rebuilt the shared task graph
+                (toolchain,
+
+                kernel, libc) on a cold cache. The jobs also built from
+                different
+
+                configurations: signing vars and the caller's build-args reached
+                the
+
+                hostapp job only, so an extension could build against a kernel
+                that
+
+                differs from the hostapp kernel.
+
+
+                Replace the matrix with a single build job that passes every
+                target to
+
+                one bitbake call. The hostapp target now comes from the device
+                type's
+
+                yocto.image, as barys only falls back to it when no -i is given.
+
+
+                Per-service x-build.build_args become a top-level x-build-args
+                list,
+
+                since one build has one configuration. The meta-balena base list
+                comes
+
+                first, then the device overlay, then the caller's build-args
+                input, so
+
+                a later source overrides an earlier one. The old per-service
+                field
+
+                fails the parse. The caller's build-args input now also reaches
+                every
+
+                target.
+
+
+                The parse step moves to github-script so the logic stays inline
+                rather
+
+                than in a submodule script. It also fails when the hostapp
+                declares no
+
+                assets, when more than one service is a hostapp, or when an
+                extension
+
+                names no recipe.
+
+
+                Container images ship in one container-images artifact. The
+                build job
+
+                expands each extension's asset globs once, stages the matches
+                under
+
+                service/<name>/, and uploads them as one
+                release-assets-extensions
+
+                artifact that the deploy job extracts in place. The build job
+                also
+
+                checks every service's image and assets, so a missing extension
+                output
+
+                fails the PR rather than the deploy after merge.
+              footer:
+                Change-type: minor
+                change-type: minor
+                Signed-off-by: Kyle Harding <kyle@balena.io>
+                signed-off-by: Kyle Harding <kyle@balena.io>
+              author: Kyle Harding
+              nested: []
+            - subject: "yocto-build-deploy: Match built images to services by name"
+              hash: 5575e6ffa3fbadbc187f3c97aaa77de51f2a075b
+              body: >
+                The deploy step re-derived each service's archive name in yq,
+
+                duplicating the rule from the composition parse. It also built
+                yq
+
+                paths by interpolation, so a dotted service name such as
+                my-ext.v2
+
+                resolved to a nested key and failed as an orphan archive.
+
+
+                Emit a service, archive and image class mapping from the parse
+                step
+
+                and drive the load loop from it, reading the service key with
+
+                strenv().
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Kyle Harding <kyle@balena.io>
+                signed-off-by: Kyle Harding <kyle@balena.io>
+              author: Kyle Harding
+              nested: []
+          version: balena-yocto-scripts-1.43.0
+          title: ""
+          date: 2026-11-19T21:27:22.677Z
+        - commits:
+            - subject: Update Lock file maintenance
+              hash: 4be9cd19f94e88acd1c678fefbcf8a2159641f54
+              body: |
+                Update 
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: balena-renovate[bot]
+              nested: []
+          version: balena-yocto-scripts-1.42.20
+          title: ""
+          date: 2026-11-18T23:33:26.645Z
+        - commits:
+            - subject: "hostapp-deploy: Stop depending on s3-deploy"
+              hash: 667d2aad52da867ba651c5169ac7e0e410e5e309
+              body: >
+                web-artifacts are now the required release artifact and fail the
+
+                deploy if missing. S3 is legacy and slated for deprecation, so
+                an S3
+
+                failure should no longer block the hostapp release.
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Kyle Harding <kyle@balena.io>
+                signed-off-by: Kyle Harding <kyle@balena.io>
+              author: Kyle Harding
+              nested: []
+          version: balena-yocto-scripts-1.42.19
+          title: ""
+          date: 2026-11-18T17:07:59.256Z
+        - commits:
+            - subject: "build/barys: Follow symlinks when looking for conf sample files"
+              hash: 7ce9e549c2efc31a9c0058b49345a6a81d5da2f7
+              body: >
+                When using additional layers like the ones adding secure boot
+                support
+
+                (which would have conf/templates as symlink to conf/samples in
+                order to support
+
+                multiple Yocto releases at the same time) we need to make sure
+                the "find" command
+
+                is able to search into such symkinked directories.
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Florin Sarbu <florin@balena.io>
+                signed-off-by: Florin Sarbu <florin@balena.io>
+              author: Florin Sarbu
+              nested: []
+          version: balena-yocto-scripts-1.42.18
+          title: ""
+          date: 2026-11-13T19:35:23.517Z
+  version: 2026.7.3
+  title: ""
+  date: 2026-12-18T19:14:20.267Z
+- commits:
     - subject: "layers/recipes-kernel: bump kernel to 6.12.113 for 6.12.x device types"
       hash: 2368a739375d01ba5c3f3b2d0df698c01f1001b4
       body: >
