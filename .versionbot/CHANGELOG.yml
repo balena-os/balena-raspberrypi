@@ -1,4 +1,279 @@
 - commits:
+    - subject: Update balena-yocto-scripts to 1ddf6d9da221f865cbd5c06316c102dc12d9c562
+      hash: 8a0a509c2bfca82c5e2096d75860ea673060f91c
+      body: Update balena-yocto-scripts
+      footer:
+        Changelog-entry: Update balena-yocto-scripts to 1ddf6d9da221f865cbd5c06316c102dc12d9c562
+        changelog-entry: Update balena-yocto-scripts to 1ddf6d9da221f865cbd5c06316c102dc12d9c562
+      author: balena-renovate[bot]
+      nested:
+        - commits:
+            - subject: "yocto-build-deploy: Drop run scripts from build logs and check for the
+                signing key"
+              hash: 579b1e2f929ee37d595420ac33e14f17e607d9c2
+              body: >
+                Bitbake expands variables, including credentials, into the run.*
+                task
+
+                scripts. They are reproducible locally, so stop uploading them.
+
+
+                Check the remaining logs for SIGN_API_KEY before the upload. A
+                match
+
+                fails the step, lists only the file paths, and blocks the
+                upload.
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Kyle Harding <kyle@balena.io>
+                signed-off-by: Kyle Harding <kyle@balena.io>
+              author: Kyle Harding
+              nested: []
+          version: balena-yocto-scripts-1.45.1
+          title: ""
+          date: 2026-12-18T10:01:54.773Z
+        - commits:
+            - subject: "balena-api: use the v7 API translation everywhere"
+              hash: c91bc08549c6af40334fb5c1d05beb887731b169
+              body: ""
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Alex Gonzalez <alexg@balena.io>
+                signed-off-by: Alex Gonzalez <alexg@balena.io>
+              author: Alex Gonzalez
+              nested: []
+            - subject: "yocto-build-deploy: keep the draft hostapp behind the keep-draft
+                label"
+              hash: a6eccbaaca9c5fe825c5e39c1b82afdf386bb6c0
+              body: >
+                The cloud suite pins the device to the draft, so helios pulls
+                the hostapp
+
+                and the extension images from the registry. The cleanup job
+                deleted the
+
+                release right after the tests, which removed the only copy that
+                can
+
+                reproduce a failure.
+
+
+                Keep the draft when a suite fails and the pull request carries
+                the
+
+                keep-draft label, and report the kept release id. Every other
+                run deletes
+
+                the draft as before. The label must be set before the run that
+                fails,
+
+                because a re-run reuses the original event payload.
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Alex Gonzalez <alexg@balena.io>
+                signed-off-by: Alex Gonzalez <alexg@balena.io>
+              author: Alex Gonzalez
+              nested: []
+            - subject: "yocto-build-deploy: update the ESR fleet tags only for final releases"
+              hash: 80dc8dcc7b9d0f9454b57406615ac70f73aa90e8
+              body: >
+                GitHub evaluates the string 'false' as true, so drafts from ESR
+                version
+
+                tags updated the fleet ESR tags. This update also occurred
+                before the
+
+                asset upload and the finalize step, which can fail.
+
+
+                Split the step and update the fleet tags last. Drafts keep their
+                release
+
+                tags, because users can finalize them later.
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Alex Gonzalez <alexg@balena.io>
+                signed-off-by: Alex Gonzalez <alexg@balena.io>
+              author: Alex Gonzalez
+              nested: []
+            - subject: "yocto-build-deploy: fail the cloud suite without a hostapp release id"
+              hash: f627c98e48c855ac7201188540e6378f74d98067
+              body: >
+                The guard found only failed hostapp-deploy jobs. When the job
+                did not
+
+                run, the cloud suite skipped its extension cases and passed.
+                Check the
+
+                release id instead, because it is missing in both conditions.
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Alex Gonzalez <alexg@balena.io>
+                signed-off-by: Alex Gonzalez <alexg@balena.io>
+              author: Alex Gonzalez
+              nested: []
+            - subject: "yocto-build-deploy: deploy a draft hostapp on pull requests"
+              hash: 781d4d6d9cc0685a68ac0ab88fddb49081e07ecd
+              body: >
+                The cloud suite needs a hostapp release for its extension cases.
+                No job
+
+                deployed one on a pull request, so the suite skipped these cases
+                and
+
+                passed. The tests do not use release assets, so omit them from
+                these
+
+                drafts. Deploy a draft only when the cloud suite runs, because
+                no other
+
+                job uses it.
+
+
+                Approved fork PRs run as pull_request_target and deploy a draft
+                too.
+
+                A fleet user can finalize a draft by hand, so delete each pull
+
+                request draft after the tests, unless the run finalizes it.
+              footer:
+                Change-type: minor
+                change-type: minor
+                Signed-off-by: Alex Gonzalez <alexg@balena.io>
+                signed-off-by: Alex Gonzalez <alexg@balena.io>
+              author: Alex Gonzalez
+              nested: []
+            - subject: "yocto-build-deploy: detect ESR from the repo.yml marker"
+              hash: cb3f31e11b2be82d766d82d700e438ea3e95082e
+              body: >
+                Only a version tag identified an ESR build. Without that tag, a
+                deploy
+
+                from an ESR branch used the regular fleet. Use the esr.version
+                marker
+
+                that the ESR workflow writes to repo.yml. Keep the version tag
+                check
+
+                for the fleet ESR tags, so that other runs cannot change them.
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Alex Gonzalez <alexg@balena.io>
+                signed-off-by: Alex Gonzalez <alexg@balena.io>
+              author: Alex Gonzalez
+              nested: []
+            - subject: "yocto-build-deploy: encrypt the hostapp composition artifact"
+              hash: 2ad45ae8c851e953293b03fef3c60a8d4c755f3b
+              body: >
+                For private device types the workflow encrypted every artifact
+                except
+
+                the composition and the OS contract. Use the action and
+                encryption rule
+
+                of the build job for both.
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: Alex Gonzalez <alexg@balena.io>
+                signed-off-by: Alex Gonzalez <alexg@balena.io>
+              author: Alex Gonzalez
+              nested: []
+          version: balena-yocto-scripts-1.45.0
+          title: ""
+          date: 2026-12-17T17:29:46.469Z
+        - commits:
+            - subject: Update js-yaml to v5
+              hash: fd2d110ec81fefa5c2f1dbe1bdaacd68c2bd4f8b
+              body: |
+                Update js-yaml from 3.15.2 to 5.5.0
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: balena-renovate[bot]
+              nested: []
+          version: balena-yocto-scripts-1.44.11
+          title: ""
+          date: 2026-12-07T21:05:33.696Z
+        - commits:
+            - subject: Update @balena/contrato to ^0.18.5
+              hash: 7f4b8075e9b57b7228d4b4eaafc8c33371550c9e
+              body: |
+                Includes the 0.18.4 fix allowing slugs to start with a digit.
+
+                This fixes the Build OS Contract step.
+              footer:
+                Change-type: patch
+                change-type: patch
+                Signed-off-by: guille-vega <guillermo.vega@balena.io>
+                signed-off-by: guille-vega <guillermo.vega@balena.io>
+              author: guille-vega
+              nested: []
+          version: balena-yocto-scripts-1.44.10
+          title: ""
+          date: 2026-12-03T08:07:20.276Z
+        - commits:
+            - subject: Update balena-io/balena-cli to v25.3.1
+              hash: 45403713036bf79b39268a32447977be85058131
+              body: |
+                Update balena-io/balena-cli from 25.2.46 to 25.3.1
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: balena-renovate[bot]
+              nested: []
+          version: balena-yocto-scripts-1.44.9
+          title: ""
+          date: 2026-12-02T09:31:41.886Z
+        - commits:
+            - subject: Update fs-extra to v11
+              hash: 2bc67b490800f820bf296ad4e9dda314b325e569
+              body: |
+                Update fs-extra from 10.1.0 to 11.4.1
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: balena-renovate[bot]
+              nested: []
+          version: balena-yocto-scripts-1.44.8
+          title: ""
+          date: 2026-12-02T05:40:02.756Z
+        - commits:
+            - subject: Update balena-io/balena-cli to v25.2.46
+              hash: ad359d73e600869ee83a97308b7f4abd3b2ae829
+              body: |
+                Update balena-io/balena-cli from 25.2.44 to 25.2.46
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: balena-renovate[bot]
+              nested: []
+          version: balena-yocto-scripts-1.44.7
+          title: ""
+          date: 2026-12-02T01:49:50.107Z
+        - commits:
+            - subject: Update @balena/contrato to ^0.18.0
+              hash: 5910876d512b9ac22f62424b8142a98288e46e4e
+              body: |
+                Update @balena/contrato from 0.6.5 to 0.18.3
+              footer:
+                Change-type: patch
+                change-type: patch
+              author: balena-renovate[bot]
+              nested: []
+          version: balena-yocto-scripts-1.44.6
+          title: ""
+          date: 2026-11-30T15:06:10.461Z
+  version: 9.4.3+rev1
+  title: ""
+  date: 2026-12-18T15:48:12.106Z
+- commits:
     - subject: Update layers/meta-balena to d095ac89ea1800578f2ec10443c4d027d532f425
       hash: d83eef11627f8685f89a0f2a0144c5f67ff74cfe
       body: Update layers/meta-balena
