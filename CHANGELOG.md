@@ -1,6 +1,11 @@
 Change log
 -----------
 
+# v9.4.3+rev2
+## (2026-12-23)
+
+* deploy audit extension for raspberrypi5 [rahul-thakoor]
+
 # v9.4.3+rev1
 ## (2026-12-18)
 

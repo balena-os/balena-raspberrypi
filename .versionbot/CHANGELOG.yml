@@ -1,4 +1,20 @@
 - commits:
+    - subject: deploy audit extension for raspberrypi5
+      hash: e9e48e9f29cd51734711bd01566e062941b00aa8
+      body: ""
+      footer:
+        Changelog-entry: deploy audit extension for raspberrypi5
+        changelog-entry: deploy audit extension for raspberrypi5
+        Co-authored-by: Yann CARDAILLAC <yann.cardaillac@balena.io>
+        co-authored-by: Yann CARDAILLAC <yann.cardaillac@balena.io>
+        Signed-off-by: rahul-thakoor <13220877+rahul-thakoor@users.noreply.github.com>
+        signed-off-by: rahul-thakoor <13220877+rahul-thakoor@users.noreply.github.com>
+      author: rahul-thakoor
+      nested: []
+  version: 9.4.3+rev2
+  title: ""
+  date: 2026-12-23T11:58:47.477Z
+- commits:
     - subject: Update balena-yocto-scripts to 1ddf6d9da221f865cbd5c06316c102dc12d9c562
       hash: 8a0a509c2bfca82c5e2096d75860ea673060f91c
       body: Update balena-yocto-scripts
