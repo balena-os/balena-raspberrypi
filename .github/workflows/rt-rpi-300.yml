@@ -96,7 +96,7 @@ jobs:
 
   yocto:
     name: Yocto
-    uses: balena-os/balena-yocto-scripts/.github/workflows/yocto-build-deploy.yml@1ddf6d9da221f865cbd5c06316c102dc12d9c562
+    uses: balena-os/balena-yocto-scripts/.github/workflows/yocto-build-deploy.yml@7f2bff806127d9c41fe4ffe81426c11f64b38897
     needs: get_inputs
     # Prevent duplicate workflow executions for pull_request (PR) and pull_request_target (PRT) events.
     # Both PR and PRT will be triggered for the same pull request, whether it is internal or from a fork.
